@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你的灵魂对应哪位中国历史人物</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f7f1e3;
+    --paper-dark: #ebe3d0;
+    --cinnabar: #c23a2b;
+    --cinnabar-dark: #9e2b1f;
+    --gold: #c9a227;
+    --gold-light: #e8d48b;
+    --jade: #2a6b5a;
+    --jade-light: #3d8b75;
+    --ink-light: #3d3d3d;
+    --shadow: rgba(26, 26, 26, 0.12);
+    --radius: 12px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* 背景纹理 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(201, 162, 39, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(194, 58, 43, 0.05) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+    min-height: 100vh;
+  }
+
+  /* 首页 */
+  #home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: calc(100vh - 60px);
+    animation: fadeIn 0.8s ease;
+  }
+
+  .seal {
+    width: 72px;
+    height: 72px;
+    border: 3px solid var(--cinnabar);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 28px;
+    color: var(--cinnabar);
+    margin-bottom: 24px;
+    transform: rotate(-8deg);
+    box-shadow: 3px 3px 0 rgba(194, 58, 43, 0.2);
+    background: rgba(255,255,255,0.5);
+  }
+
+  h1 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(28px, 7vw, 36px);
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-light);
+    margin-bottom: 32px;
+    max-width: 320px;
+  }
+
+  .desc-box {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--gold-light);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 32px;
+    text-align: left;
+    font-size: 14px;
+    color: var(--ink-light);
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .desc-box p {
+    margin-bottom: 8px;
+  }
+
+  .desc-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 36px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-dark));
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(194, 58, 43, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(194, 58, 43, 0.45);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cinnabar);
+    border: 2px solid var(--cinnabar);
+    margin-top: 12px;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(194, 58, 43, 0.08);
+  }
+
+  .meta {
+    margin-top: 40px;
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* 答题区域 */
+  #quiz {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .progress-wrap {
+    margin-bottom: 28px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--ink-light);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--paper-dark);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cinnabar), var(--gold));
+    border-radius: 3px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  .question-card {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    box-shadow: 0 8px 32px var(--shadow);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .q-num {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .q-text {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.55;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--paper);
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .option:hover {
+    border-color: var(--gold-light);
+    background: #fff;
+    transform: translateX(4px);
+  }
+
+  .option.selected {
+    border-color: var(--cinnabar);
+    background: rgba(194, 58, 43, 0.06);
+  }
+
+  .option-letter {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--paper-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-light);
+    transition: all 0.25s;
+  }
+
+  .option.selected .option-letter {
+    background: var(--cinnabar);
+    color: #fff;
+  }
+
+  .option-text {
+    font-size: 15px;
+    color: var(--ink);
+    padding-top: 2px;
+  }
+
+  .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .btn-nav {
+    flex: 1;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .btn-prev {
+    background: var(--paper-dark);
+    color: var(--ink-light);
+    border: none;
+  }
+
+  .btn-prev:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-dark));
+    color: #fff;
+    border: none;
+  }
+
+  .btn-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* 结果页 */
+  #result {
+    display: none;
+    animation: fadeIn 0.7s ease;
+  }
+
+  .result-card {
+    background: linear-gradient(165deg, #fffef9 0%, #f9f3e6 100%);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 32px 24px;
+    box-shadow: 0 12px 40px rgba(201, 162, 39, 0.2), inset 0 0 0 1px rgba(255,255,255,0.8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .result-label {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .result-name {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(36px, 10vw, 48px);
+    color: var(--cinnabar);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .result-title {
+    font-size: 15px;
+    color: var(--ink-light);
+    margin-bottom: 16px;
+  }
+
+  .result-tagline {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    background: rgba(201, 162, 39, 0.12);
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--gold-light);
+  }
+
+  .result-section {
+    margin-bottom: 22px;
+  }
+
+  .result-section h3 {
+    font-size: 15px;
+    color: var(--cinnabar);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .result-section h3::before {
+    content: '';
+    width: 4px;
+    height: 14px;
+    background: var(--cinnabar);
+    border-radius: 2px;
+  }
+
+  .result-section p {
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  .traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .trait {
+    background: rgba(42, 107, 90, 0.1);
+    color: var(--jade);
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(42, 107, 90, 0.2);
+  }
+
+  .easter-egg {
+    background: linear-gradient(135deg, rgba(194,58,43,0.08), rgba(201,162,39,0.1));
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+  }
+
+  .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .share-tip {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 8px;
+  }
+
+  /* 动画 */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .question-card.anim {
+    animation: slideIn 0.35s ease;
+  }
+
+  /* 响应式 */
+  @media (min-width: 600px) {
+    .container {
+      padding: 40px 20px 60px;
+    }
+    .question-card {
+      padding: 36px 32px;
+    }
+    .result-card {
+      padding: 40px 36px;
+    }
+  }
+
+  /* 加载遮罩 */
+  #loading {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(247, 241, 227, 0.92);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .loading-seal {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--cinnabar);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 24px;
+    color: var(--cinnabar);
+    animation: pulse 1.2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+    50% { transform: scale(1.08) rotate(-8deg); opacity: 0.7; }
+  }
+
+  .loading-text {
+    font-size: 15px;
+    color: var(--ink-light);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- 首页 -->
+    <section id="home">
+      <div class="seal">测</div>
+      <h1>测测你的灵魂<br>对应哪位中国历史人物</h1>
+      <p class="subtitle">三十道有分量的生活选择题 · 揭开你骨子里的历史人格</p>
+      <div class="desc-box">
+        <p>✦ 从日常习惯、处事方式、社交模式到情绪与兴趣偏好</p>
+        <p>✦ 匹配七大人格原型：谋士 · 帝王 · 文人 · 侠客 · 诗人 · 将领 · 隐士</p>
+        <p>✦ 纯趣味探索，非历史考试，亦非专业心理诊断</p>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">开启灵魂镜像</button>
+      <p class="meta">约 4–6 分钟 · 点选即跳转 · 结果可截图分享</p>
+    </section>
+
+    <!-- 答题区 -->
+    <section id="quiz">
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="progressText">第 1 题 / 共 40 题</span>
+          <span id="progressPercent">3%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="question-card" id="questionCard">
+        <div class="q-num" id="qNum">QUESTION 01</div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-nav btn-prev" id="btnPrev" onclick="prevQuestion()" disabled>上一题</button>
+        <button class="btn-nav btn-next" id="btnNext" onclick="nextQuestion()" disabled>下一题</button>
+      </div>
+    </section>
+
+    <!-- 结果区 -->
+    <section id="result">
+      <div class="result-card" id="resultCard">
+        <div class="result-header">
+          <div class="result-label">你的灵魂对应</div>
+          <div class="result-name" id="resName"></div>
+          <div class="result-title" id="resTitle"></div>
+          <div class="result-tagline" id="resTagline"></div>
+        </div>
+        <div class="result-section">
+          <h3>性格特点</h3>
+          <div class="traits" id="resTraits"></div>
+        </div>
+        <div class="result-section">
+          <h3>匹配理由</h3>
+          <p id="resReason"></p>
+        </div>
+        <div class="result-section">
+          <h3>隐藏优势</h3>
+          <p id="resAdvantage"></p>
+        </div>
+        <div class="result-section">
+          <h3>趣味彩蛋</h3>
+          <div class="easter-egg" id="resEgg"></div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="restart()">再测一次</button>
+        <button class="btn btn-secondary" onclick="scrollToResult()">截图分享此页</button>
+        <p class="share-tip">长按结果卡片即可保存图片 · 适合发小红书 / 朋友圈</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 加载 -->
+  <div id="loading">
+    <div class="loading-seal">鉴</div>
+    <div class="loading-text">正在解读你的灵魂镜像…</div>
+  </div>
+
+<script>
+// ==================== 人物结果库 ====================
+const RESULTS = {
+  zhuge: {
+    name: "诸葛亮",
+    title: "三国 · 谋士 · 卧龙",
+    tagline: "运筹帷幄，决胜于未然",
+    traits: ["深谋远虑", "沉稳内敛", "忠义担当", "周全细致"],
+    reason: "你习惯在行动前把各种可能性都想一遍，善于从复杂局面中抽出关键线索。面对压力时不急不躁，喜欢用逻辑和准备来化解风险。别人看到的是你的从容，其实是你提前铺好的棋局。",
+    advantage: "危机时刻你往往是团队里最清醒的那个人。你能把模糊的直觉变成清晰的步骤，让周围的人因为你的存在而安心。长期主义是你天生的底色。",
+    egg: "如果穿越回三国，你大概率会先写一份详细的《出师表》再出山——不是因为犹豫，而是因为你要把所有后路都想明白。"
+  },
+  lishimin: {
+    name: "李世民",
+    title: "唐 · 帝王 · 天可汗",
+    tagline: "胸怀天下，敢为天下先",
+    traits: ["决断果敢", "格局开阔", "善于用人", "进取不息"],
+    reason: "你天生带有一种“我来扛”的气场。遇到选择时更倾向主动出击而非等待，愿意承担决策的后果。你欣赏有能力的人，也愿意给他们舞台。内心始终有一个更大的目标在牵引你。",
+    advantage: "你具备把愿景落地的执行力。别人还在讨论“可不可能”时，你已经开始行动。这种把理想转化为现实的能力，是稀缺的领导力。",
+    egg: "朋友聚会时，你常常不知不觉就成了“最终拍板的人”。大家嘴上说“随便”，眼睛却看着你。"
+  },
+  sushi: {
+    name: "苏轼",
+    title: "北宋 · 文人 · 东坡居士",
+    tagline: "一蓑烟雨任平生",
+    traits: ["豁达乐观", "多才多艺", "圆融通透", "苦中作乐"],
+    reason: "你对生活有一种天然的通透感。即便身处逆境，也能找到乐子和意义。你不太死磕一件事，更愿意换个角度重新出发。朋友觉得你“总能想得开”，其实是你内心有一套自己的平衡术。",
+    advantage: "你的弹性极强。人生起落对你来说不是毁灭，而是素材。这种把苦难转化为故事与智慧的能力，让你越活越有味道。",
+    egg: "你大概是朋友圈里最会用美食、风景和段子治愈自己的那个人。被贬黄州？那正好研究红烧肉。"
+  },
+  jingke: {
+    name: "荆轲",
+    title: "战国 · 侠客 · 燕国刺客",
+    tagline: "风萧萧兮易水寒",
+    traits: ["义字当头", "行动果决", "重情重义", "不畏强权"],
+    reason: "你骨子里有一股“认准了就干”的劲儿。面对不公或朋友有难，你很难袖手旁观。你不太喜欢绕弯子，更相信直接的行动。承诺对你来说比什么都重。",
+    advantage: "关键时刻你能爆发出惊人的勇气与执行力。别人还在犹豫时，你已经迈出了第一步。这份义气和决绝，让人既敬又畏。",
+    egg: "如果生活是一场武侠剧，你一定是那个“明知山有虎，偏向虎山行”的角色。朋友有事叫你，你向来二话不说。"
+  },
+  libai: {
+    name: "李白",
+    title: "唐 · 诗人 · 诗仙",
+    tagline: "天生我材必有用",
+    traits: ["浪漫不羁", "想象力丰沛", "追求自由", "率真洒脱"],
+    reason: "你对平庸有一种本能的抗拒。生活对你来说应该有诗和远方，而不是只有柴米油盐。你表达情感直接而热烈，讨厌被规矩绑住手脚。灵感来时，世界都要为你让路。",
+    advantage: "你能把普通的日子过出光彩。你的存在本身就提醒周围人：人生可以更有趣、更自由。创意与感染力是你天然的武器。",
+    egg: "朋友约你吃饭，你可能先发一张配诗的月亮照片。你活得像一首随时会写出来的七言绝句。"
+  },
+  yuefei: {
+    name: "岳飞",
+    title: "南宋 · 将领 · 武穆",
+    tagline: "精忠报国，直抵黄龙",
+    traits: ["纪律严明", "忠诚坚定", "勇猛果敢", "使命感强"],
+    reason: "你做事有清晰的原则和底线。一旦认定目标，就会全力以赴，很少半途而废。你重视秩序与承诺，对“该做的事”有近乎偏执的认真。别人眼里的死板，其实是你的责任心。",
+    advantage: "你是那种“说得出做得到”的人。团队需要可靠的执行者时，大家会第一个想到你。你的坚持往往能撑起一片局面。",
+    egg: "你大概是朋友里最守时、最靠谱的那个。群里说“明天集合”，你一定是提前十分钟到的人。"
+  },
+  taoyuan: {
+    name: "陶渊明",
+    title: "东晋 · 隐士 · 五柳先生",
+    tagline: "采菊东篱下，悠然见南山",
+    traits: ["淡泊自持", "亲近自然", "独立思考", "内心丰盈"],
+    reason: "你对喧嚣的名利场天然保持距离。比起向外争夺，你更愿意向内安顿自己。你享受独处与简单的生活节奏，不轻易被外界节奏带着跑。你的快乐往往来自自己能掌控的小确幸。",
+    advantage: "在这个焦虑的时代，你拥有稀缺的“定力”。你不容易被比较和焦虑吞没，知道什么对自己真正重要。这份清醒是很多人羡慕却难以企及的。",
+    egg: "朋友喊你加班局或酒局，你可能回一句“今天想早点回家看看书/种种花”。你活得像一首田园诗。"
+  }
+};
+
+// ==================== 30道有含量生活化题目 ====================
+// 每题4个选项，scores 为各人物加分
+const QUESTIONS = [
+  {
+    q: "当你发现一个长期坚持的计划可能走不通时，你第一反应更接近？",
+    options: [
+      { text: "立刻停下来重新拆解问题，寻找替代路径", scores: { zhuge: 2, sushi: 1 } },
+      { text: "先顶着压力往前冲一段，确认是不是真的无解", scores: { jingke: 2, yuefei: 1 } },
+      { text: "接受现实，把精力转向更符合内心的方向", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "评估整体目标是否仍值得，必要时重新定义成功标准", scores: { lishimin: 2, zhuge: 1 } }
+    ]
+  },
+  {
+    q: "在团队中有人明显拖后腿却没人点破，你会怎么做？",
+    options: [
+      { text: "私下找对方沟通，用策略让其回到正轨", scores: { zhuge: 2, sushi: 1 } },
+      { text: "直接当面指出问题，避免事情继续恶化", scores: { jingke: 1, yuefei: 2 } },
+      { text: "自己多承担一些，减少整体摩擦与内耗", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "重新分配任务或调整结构，保证目标不被拖垮", scores: { lishimin: 2, zhuge: 1 } }
+    ]
+  },
+  {
+    q: "面对一个“看起来很诱人但风险不明”的机会，你更倾向？",
+    options: [
+      { text: "先做尽职调查，把信息差尽量补齐再决定", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "直觉对就立刻行动，机会窗口稍纵即逝", scores: { jingke: 2, libai: 1 } },
+      { text: "先问自己：这件事是否真正契合我想要的生活", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "评估自己能否主导局面，并准备好兜底方案", scores: { lishimin: 2, zhuge: 1 } }
+    ]
+  },
+  {
+    q: "和重要的人发生原则性分歧时，你通常如何收场？",
+    options: [
+      { text: "冷静梳理双方立场，寻找可共存的第三条路", scores: { zhuge: 2, sushi: 1 } },
+      { text: "把底线说清楚，不愿为了和谐而模糊立场", scores: { jingke: 2, yuefei: 1 } },
+      { text: "先给双方冷静空间，不强求立刻达成一致", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "以大局为重，必要时主动承担决策后果", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "压力持续堆积却看不到尽头时，你最自然的调节方式是？",
+    options: [
+      { text: "把问题拆成可执行的小步骤，一项项推进", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "用激烈的运动、远行或冒险来强行释放", scores: { jingke: 2, libai: 1 } },
+      { text: "抽离喧嚣，独处、亲近自然或做无用之事", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "主动改变现状，调动资源或推动事情发生转折", scores: { lishimin: 2, sushi: 1 } }
+    ]
+  },
+  {
+    q: "你更认同哪一种“有意义的人生”？",
+    options: [
+      { text: "用智慧帮助别人少走弯路，留下可传承的方法", scores: { zhuge: 2, sushi: 1 } },
+      { text: "在关键时刻敢于站出来，活得痛快且无愧", scores: { jingke: 2, libai: 1 } },
+      { text: "活成自己真正喜欢的样子，内心安稳自洽", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "成就一番事业，留下比个人更大的东西", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "当别人对你有不公评价或误解时，你更可能？",
+    options: [
+      { text: "先判断对方是否有理，有则改无则淡然处之", scores: { zhuge: 2, sushi: 1 } },
+      { text: "直接回应澄清，不愿背着黑锅沉默", scores: { jingke: 2, libai: 1 } },
+      { text: "心里不满但表面不争，自己消化过去", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "用后续的行动和结果证明自己，少做辩解", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "你更享受哪种“赢”的感觉？",
+    options: [
+      { text: "以弱胜强、别人想不到的路径取胜", scores: { zhuge: 2, sushi: 1 } },
+      { text: "正面硬刚后酣畅淋漓的胜利", scores: { jingke: 2, yuefei: 1 } },
+      { text: "不争而胜，或根本不需要赢也能自在", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "带领一群人共同达成一个宏大目标", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "关于“承诺”，你真实的态度更接近？",
+    options: [
+      { text: "答应前一定想清楚，答应了就尽量兑现", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "承诺就是承诺，哪怕赴汤蹈火也要守住", scores: { jingke: 2, yuefei: 1 } },
+      { text: "能做到的才说，做不到的不轻易开口", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "承诺要服务于更大目标，必要时可以调整优先级", scores: { lishimin: 2, zhuge: 1 } }
+    ]
+  },
+  {
+    q: "如果必须在“效率”和“人情”之间做取舍，你更倾向？",
+    options: [
+      { text: "尽量两全，用巧妙方式兼顾双方", scores: { zhuge: 2, sushi: 1 } },
+      { text: "情义优先，效率可以稍后补回来", scores: { jingke: 2, sushi: 1 } },
+      { text: "先守住自己的节奏与底线，不强求面面俱到", scores: { taoyuan: 2, yuefei: 1 } },
+      { text: "以大局为重，必要时割舍局部人情", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "空闲的大块时间，你最想把它们用在？",
+    options: [
+      { text: "深入研究某个问题或系统提升认知", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "创作、远行或任何能点燃灵感的事", scores: { libai: 2, sushi: 1 } },
+      { text: "园艺、阅读、发呆，享受不被打扰的慢", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "推动一个实际计划落地，或组织有价值的活动", scores: { lishimin: 2, jingke: 1 } }
+    ]
+  },
+  {
+    q: "做重大决定时，你最依赖的是？",
+    options: [
+      { text: "逻辑推演与尽可能充分的信息", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "直觉与内心那一刻的冲动", scores: { libai: 2, jingke: 1 } },
+      { text: "这件事是否让内心真正踏实平静", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "它能否带来更大的影响或长期成就", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "朋友陷入困境向你求助，你最自然的反应是？",
+    options: [
+      { text: "帮他拆解局势，给出几套可行方案", scores: { zhuge: 2, sushi: 1 } },
+      { text: "二话不说先上手帮忙，事后再细算", scores: { jingke: 2, yuefei: 1 } },
+      { text: "耐心陪伴倾听，让他自己找到答案", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "直接协调资源、推动解决，尽快出结果", scores: { lishimin: 2, jingke: 1 } }
+    ]
+  },
+  {
+    q: "你更欣赏哪种存在方式？",
+    options: [
+      { text: "运筹帷幄、以智取胜的幕后推手", scores: { zhuge: 2, lishimin: 1 } },
+      { text: "快意恩仇、敢作敢当的行动者", scores: { jingke: 2, libai: 1 } },
+      { text: "寄情山水、不随波逐流的自在人", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "开疆拓土、能号令与成就大事的人", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "项目突然出现重大变故，你第一反应通常是？",
+    options: [
+      { text: "立刻重新评估全局，快速调整策略", scores: { zhuge: 2, sushi: 1 } },
+      { text: "迎难而上，用行动去硬撼局面", scores: { jingke: 2, yuefei: 1 } },
+      { text: "先接受现实，再看有没有更从容的出路", scores: { taoyuan: 1, sushi: 2 } },
+      { text: "快速决策稳定军心，带领大家继续推进", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "关于“名利”，你真实的态度更接近？",
+    options: [
+      { text: "是达成更大目标的工具，不必沉迷也不必回避", scores: { zhuge: 2, lishimin: 1 } },
+      { text: "来了就接，去了不留，过程痛快最重要", scores: { libai: 2, jingke: 1 } },
+      { text: "看淡最好，它们常常干扰真正重要的事", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "值得追求，但必须用正当方式与原则去赢得", scores: { yuefei: 2, lishimin: 1 } }
+    ]
+  },
+  {
+    q: "在群体中，你自然而然更容易成为？",
+    options: [
+      { text: "提供关键建议的智囊或军师", scores: { zhuge: 2, sushi: 1 } },
+      { text: "关键时刻冲在前面的义气担当", scores: { jingke: 2, yuefei: 1 } },
+      { text: "安静的观察者或调和气氛的人", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "拍板决策并推动事情落地的核心人物", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "你更害怕哪种处境？",
+    options: [
+      { text: "计划被打乱却毫无准备与预案", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "被困在毫无自由与选择的环境里", scores: { libai: 2, jingke: 1 } },
+      { text: "被迫卷入无休止的喧嚣与争斗", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "一事无成，白白浪费了自己的能力", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "看到不公发生在身边（与你无直接关系），你会？",
+    options: [
+      { text: "冷静观察，寻找最有效且代价可控的介入方式", scores: { zhuge: 2, sushi: 1 } },
+      { text: "直接站出来发声，哪怕自己可能吃亏", scores: { jingke: 2, yuefei: 1 } },
+      { text: "量力而行，先保护好自己再考虑是否帮忙", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "尝试组织更多人形成力量，一起推动改变", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "你对“规则”的真实态度更接近？",
+    options: [
+      { text: "规则是工具，用得好能事半功倍", scores: { zhuge: 2, lishimin: 1 } },
+      { text: "不合理的规则就该被质疑甚至打破", scores: { jingke: 2, libai: 1 } },
+      { text: "能遵守就遵守，不必处处较真消耗自己", scores: { sushi: 2, taoyuan: 1 } },
+      { text: "规则一旦订立，就应该被严肃执行", scores: { yuefei: 2, zhuge: 1 } }
+    ]
+  },
+  {
+    q: "深夜独处时，你脑子里更容易出现什么？",
+    options: [
+      { text: "未解决的问题与下一步该如何布局", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "远方、诗句、尚未完成的冲动与想象", scores: { libai: 2, jingke: 1 } },
+      { text: "平静的画面，或对生命本身的感受", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "更大的目标与尚未实现的抱负", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "如果人生是一本书，你希望它被写成？",
+    options: [
+      { text: "一部精密的谋略与智慧之书", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "一部热血的游侠传奇", scores: { jingke: 2, libai: 1 } },
+      { text: "一部从容的田园与自省随笔", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "一部开天辟地的帝王史诗", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "选择一份事业时，你最看重的是？",
+    options: [
+      { text: "能否发挥深度思考与策略能力", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "是否有挑战、激情与不沉闷的空间", scores: { jingke: 1, libai: 2 } },
+      { text: "节奏是否舒适，不严重透支内心", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "是否有上升空间与更大的影响力", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "朋友形容你时，最常出现的关键词可能是？",
+    options: [
+      { text: "靠谱、聪明、想得远", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "讲义气、敢闯、直爽", scores: { jingke: 2, libai: 1 } },
+      { text: "通透、有趣、不折腾", scores: { sushi: 2, taoyuan: 1 } },
+      { text: "有魄力、能扛事、天生带人", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "你更喜欢哪种美？",
+    options: [
+      { text: "精密、秩序与智慧之美", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "烈焰、剑气与狂放之美", scores: { jingke: 2, libai: 1 } },
+      { text: "淡泊、自然与留白之美", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "宏大、庄严与力量之美", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "当计划与重要人情发生冲突时，你更倾向？",
+    options: [
+      { text: "尽量两全，用智慧找到兼顾之法", scores: { zhuge: 2, sushi: 1 } },
+      { text: "情义优先，计划可以改期或调整", scores: { jingke: 2, sushi: 1 } },
+      { text: "先守住自己的底线与生活节奏", scores: { taoyuan: 2, yuefei: 1 } },
+      { text: "以大局为重，必要时做出割舍", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "你如何看待“失败”？",
+    options: [
+      { text: "是宝贵的反馈，用来优化下一次决策", scores: { zhuge: 2, sushi: 1 } },
+      { text: "失败就失败，重要的是有没有全力以赴", scores: { jingke: 2, libai: 1 } },
+      { text: "失败也是人生的一部分，不必过分沉重", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "可以接受失败，但不能成为放弃的理由", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "你更愿意被后人记住为什么？",
+    options: [
+      { text: "智慧与谋略，帮助很多人少走弯路", scores: { zhuge: 2, sushi: 1 } },
+      { text: "义气与勇气，在关键时刻站了出来", scores: { jingke: 2, yuefei: 1 } },
+      { text: "活得自在真实，给后来人一种可能", scores: { taoyuan: 2, libai: 1 } },
+      { text: "成就一番事业，改变了一片天地", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "如果灵魂可以选一个时代落脚，你会选？",
+    options: [
+      { text: "三国乱世，做一枚真正运筹的棋手", scores: { zhuge: 2, jingke: 1 } },
+      { text: "盛唐气象，写诗饮酒看尽人间", scores: { libai: 2, sushi: 1 } },
+      { text: "魏晋风度，归隐田园不负自己", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "开国立业之时，亲身参与历史书写", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  },
+  {
+    q: "最后一题：回望自己走过的路，你最看重的是？",
+    options: [
+      { text: "是否做了足够多正确且周全的决策", scores: { zhuge: 2, yuefei: 1 } },
+      { text: "是否在该出手时没有退缩", scores: { jingke: 2, libai: 1 } },
+      { text: "是否始终忠于自己的内心节奏", scores: { taoyuan: 2, sushi: 1 } },
+      { text: "是否把能力用在了更大的事情上", scores: { lishimin: 2, yuefei: 1 } }
+    ]
+  }
+];
+
+// ==================== 状态 ====================
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let scores = {
+  zhuge: 0, lishimin: 0, sushi: 0, jingke: 0,
+  libai: 0, yuefei: 0, taoyuan: 0
+};
+
+// ==================== 交互函数 ====================
+function startQuiz() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  scores = { zhuge: 0, lishimin: 0, sushi: 0, jingke: 0, libai: 0, yuefei: 0, taoyuan: 0 };
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  const card = document.getElementById('questionCard');
+  card.classList.remove('anim');
+  void card.offsetWidth;
+  card.classList.add('anim');
+
+  document.getElementById('qNum').textContent = `QUESTION ${String(current + 1).padStart(2, '0')}`;
+  document.getElementById('qText').textContent = q.q;
+
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[current] === i ? ' selected' : '');
+    div.innerHTML = `
+      <div class="option-letter">${letters[i]}</div>
+      <div class="option-text">${opt.text}</div>
+    `;
+    div.onclick = () => selectOption(i);
+    opts.appendChild(div);
+  });
+
+  // 进度
+  const pct = Math.round(((current + 1) / QUESTIONS.length) * 100);
+  document.getElementById('progressText').textContent = `第 ${current + 1} 题 / 共 ${QUESTIONS.length} 题`;
+  document.getElementById('progressPercent').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  // 按钮状态（点选后自动跳转，下一题按钮主要作备用）
+  document.getElementById('btnPrev').disabled = current === 0;
+  const nextBtn = document.getElementById('btnNext');
+  nextBtn.disabled = answers[current] === null;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? '查看结果' : '跳过本题';
+}
+
+function selectOption(idx) {
+  answers[current] = idx;
+  // 立即高亮选中项
+  const opts = document.querySelectorAll('.option');
+  opts.forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+  // 短暂延迟后自动进入下一题
+  setTimeout(() => {
+    if (current < QUESTIONS.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 280);
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  // 保留兼容键盘操作；主要流程为点选即自动跳转
+  if (answers[current] === null) return;
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function calculateScores() {
+  scores = { zhuge: 0, lishimin: 0, sushi: 0, jingke: 0, libai: 0, yuefei: 0, taoyuan: 0 };
+  answers.forEach((ans, i) => {
+    if (ans !== null) {
+      const s = QUESTIONS[i].options[ans].scores;
+      for (const k in s) {
+        scores[k] += s[k];
+      }
+    }
+  });
+}
+
+function showResult() {
+  document.getElementById('loading').style.display = 'flex';
+  calculateScores();
+
+  // 找最高分
+  let maxKey = 'zhuge';
+  let maxVal = -1;
+  for (const k in scores) {
+    if (scores[k] > maxVal) {
+      maxVal = scores[k];
+      maxKey = k;
+    }
+  }
+  // 若有并列，优先按固定顺序取第一个
+  const order = ['zhuge', 'lishimin', 'sushi', 'jingke', 'libai', 'yuefei', 'taoyuan'];
+  const topKeys = order.filter(k => scores[k] === maxVal);
+  maxKey = topKeys[0];
+
+  const res = RESULTS[maxKey];
+
+  setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('quiz').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+
+    document.getElementById('resName').textContent = res.name;
+    document.getElementById('resTitle').textContent = res.title;
+    document.getElementById('resTagline').textContent = res.tagline;
+    document.getElementById('resReason').textContent = res.reason;
+    document.getElementById('resAdvantage').textContent = res.advantage;
+    document.getElementById('resEgg').textContent = res.egg;
+
+    const traitsEl = document.getElementById('resTraits');
+    traitsEl.innerHTML = '';
+    res.traits.forEach(t => {
+      const span = document.createElement('span');
+      span.className = 'trait';
+      span.textContent = t;
+      traitsEl.appendChild(span);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 1200);
+}
+
+function restart() {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('home').style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollToResult() {
+  document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 键盘支持
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('quiz').style.display !== 'block') return;
+  if (e.key === 'ArrowRight' || e.key === 'Enter') {
+    if (!document.getElementById('btnNext').disabled) nextQuestion();
+  } else if (e.key === 'ArrowLeft') {
+    prevQuestion();
+  } else if (['1','2','3','4','a','b','c','d','A','B','C','D'].includes(e.key)) {
+    const map = { '1':0, '2':1, '3':2, '4':3, 'a':0, 'b':1, 'c':2, 'd':3, 'A':0, 'B':1, 'C':2, 'D':3 };
+    selectOption(map[e.key]);
+  }
+});
+</script>
+</body>
+</html>
